@@ -4,144 +4,212 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>yall.txt</title>
-<meta name="description" content="Приложение канала yall.txt: музыка, полка для друзей, тостер с предсказаниями и мини-игра.">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Приложение канала yall.txt: музыка без рекламы, комнаты с котами друзей, совместный просмотр и мини-игра.">
+<meta name="theme-color" content="#17111a">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Shantell+Sans:wght@700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body data-view="home">
 
-<section class="hero" id="home">
-  <button class="pat" id="pat" aria-label="Погладить кошку">
-    <img src="cat.jpg" width="1200" height="1200" alt="Аниме-девочка с чёрными кошачьими ушками подмигивает, её лицо между двумя кусочками хлеба">
-  </button>
-  <div class="intro">
-    <p id="hi" hidden></p>
-    <h1>yall.txt</h1>
-    <p>Я Yall. Придумываю игры, делаю с друзьями визуальную новеллу и почти всегда с музыкой. Располагайся.</p>
-    <p class="pats" aria-live="polite"><svg viewBox="0 0 24 24"><use href="#i-paw"/></svg><span id="pats">Погладь кошку, она не кусается</span></p>
+<nav class="nav" id="nav" aria-label="Разделы">
+  <button data-go="home"><svg><use href="#i-cat"/></svg><span>Дом</span></button>
+  <button data-go="music"><svg><use href="#i-note"/></svg><span>Музыка</span></button>
+  <button data-go="cats"><svg><use href="#i-paw"/></svg><span>Коты</span></button>
+  <button data-go="cinema"><svg><use href="#i-film"/></svg><span>Кино</span></button>
+  <button data-go="games"><svg><use href="#i-pad"/></svg><span>Игры</span></button>
+</nav>
+
+<main>
+<!-- Дом -->
+<section class="view" id="home">
+  <div class="bento">
+    <div class="tile hero">
+      <button class="pat" id="pat" aria-label="Погладить кошку"><img src="cat.jpg" width="1200" height="1200" alt="Аниме-девочка с чёрными кошачьими ушками подмигивает, её лицо между двумя кусочками хлеба"></button>
+      <div class="intro">
+        <p id="hi" hidden></p>
+        <h1>yall.txt</h1>
+        <p>Я Yall. Придумываю игры, веселюсь с друзьями и почти всегда с музыкой.</p>
+        <p class="pats" id="pats" aria-live="polite">Погладь кошку</p>
+      </div>
+    </div>
+    <div class="tile t-music" id="hmusic">
+      <img id="hcover" alt="">
+      <div><span id="hlabel">Песня дня</span><b id="htitle"></b><span id="hartist"></span></div>
+      <button class="round" id="hplay" aria-label="Играть"><svg><use href="#i-play"/></svg></button>
+    </div>
+    <button class="tile t-cats" data-go="cats"><h2>Коты</h2><span id="hcats">Садись к нам</span><div id="hpeek"></div></button>
+    <button class="tile t-film" data-go="cinema"><h2>Кино</h2><span>Смотрим вместе</span><div class="reel" id="hfilm"></div></button>
+    <button class="tile t-toast" data-go="games" data-tab="toaster"><span id="hfate"></span><b>Тостер знает</b></button>
+    <button class="tile t-game" data-go="games" data-tab="fall"><h2>Тостопад</h2><span id="hbest">Поймай хлеб</span><div class="crumbs" id="hcrumbs"></div></button>
+    <a class="tile t-chan" href="https://t.me/yall2101"><span>Все новости в канале</span><svg><use href="#i-out"/></svg></a>
   </div>
 </section>
 
-<section class="music" id="music">
-  <div class="in">
-    <h2>Что у меня играет</h2>
-    <div class="deck">
-      <div class="slice">
-        <div class="screen"><div id="yt"></div><button id="cover" aria-label="Включить музыку"><img id="art" alt=""><span><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span></button></div>
-        <div class="now"><b id="nt"></b><span id="na"></span></div>
+<!-- Музыка -->
+<section class="view" id="music">
+  <div class="mus">
+    <div class="now">
+      <img id="cover" alt="" width="600" height="600">
+      <div class="meta"><b id="nt"></b><span id="na"></span><a id="src" target="_blank" rel="noopener"></a></div>
+      <div class="ctl">
         <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
+        <div class="time"><span id="tc">0:00</span><span id="td">0:00</span></div>
         <div class="keys">
-          <button id="shuf" aria-pressed="false" aria-label="Вперемешку"><svg viewBox="0 0 24 24"><use href="#i-shuf"/></svg></button>
-          <button id="prev" aria-label="Предыдущая"><svg viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
-          <button id="play" class="big" aria-label="Играть"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
-          <button id="next" aria-label="Следующая"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
-          <a id="ytm" target="_blank" rel="noopener" aria-label="Открыть в YouTube Music"><svg viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+          <button id="shuf" aria-pressed="false" aria-label="Вперемешку"><svg><use href="#i-shuf"/></svg></button>
+          <button id="prev" aria-label="Предыдущая"><svg><use href="#i-prev"/></svg></button>
+          <button id="play" class="round" aria-label="Играть"><svg><use href="#i-play"/></svg></button>
+          <button id="next" aria-label="Следующая"><svg><use href="#i-next"/></svg></button>
+          <button id="heart" aria-pressed="false" aria-label="В любимые"><svg><use href="#i-heart"/></svg></button>
         </div>
-        <p id="note" aria-live="polite"></p>
       </div>
-      <div class="queue">
-        <nav id="tabs" aria-label="Подборки"></nav>
-        <ol id="list"></ol>
-        <button id="more"></button>
+      <div class="tap" id="tap" hidden><p>Телефон просит нажать на плеер самому. Один раз, дальше само.</p></div>
+      <div id="scbox"></div>
+      <div class="else"><button id="together" class="btn">Слушать вместе</button><a id="oy" class="chip" target="_blank" rel="noopener">YouTube Music</a><a id="oa" class="chip" target="_blank" rel="noopener">Apple Music</a><a id="ox" class="chip" target="_blank" rel="noopener">Яндекс Музыка</a></div>
+    </div>
+    <div class="lib">
+      <div class="chips" id="tabs" role="group" aria-label="Подборки"></div>
+      <p class="hint" id="libhint"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Коты -->
+<section class="view" id="cats">
+  <header class="top"><h2>Коты и друзья</h2><p id="online" aria-live="polite">Ищу, кто дома…</p></header>
+  <div class="chips" id="places" role="group" aria-label="Места"></div>
+  <div class="scenes" id="scenes"></div>
+  <div class="mine" id="mine"></div>
+  <h3>Кто здесь живёт</h3>
+  <div class="people" id="people"></div>
+</section>
+
+<!-- Кино -->
+<section class="view" id="cinema">
+  <div id="lobby">
+    <header class="top"><h2>Кинозал</h2><p>Одно окно на всех: кто угодно включает, мотает и ставит на паузу.</p></header>
+    <div class="doors">
+      <button class="btn" id="mk">Создать комнату</button>
+      <form id="joinf"><input id="code" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="Код комнаты" aria-label="Код комнаты"><button class="btn dark">Войти</button></form>
+    </div>
+    <h3>Можно включить сразу</h3>
+    <div class="films" id="films"></div>
+    <button class="btn dark" id="other">Другое: архив, музыка, ссылка или свой файл</button>
+    <p class="hint">Мультфильмы студии Blender, лицензия Creative Commons, хранятся на Викискладе. Рекламы в них нет.</p>
+  </div>
+  <div id="room" hidden>
+    <div class="stagecol">
+      <div class="stage" id="stage"><div id="screen"></div><button class="idle" id="idle"><b>Экран свободен</b><span>Нажми и выбери, что смотрим</span></button></div>
+      <div class="what"><b id="what"></b><span id="whence"></span></div>
+      <div class="wait" id="wait" role="status" hidden></div>
+      <div class="cbar">
+        <button id="cplay" aria-label="Играть"><svg><use href="#i-play"/></svg></button>
+        <button id="cback" aria-label="Назад на 10 секунд">−10</button>
+        <button id="cfwd" aria-label="Вперёд на 10 секунд">+10</button>
+        <input id="cseek" type="range" min="0" max="1000" value="0" aria-label="Перемотка для всех">
+        <span id="ctime">0:00</span>
+        <input id="cvol" type="range" min="0" max="100" value="100" aria-label="Громкость у тебя" style="--p:100%">
+        <button id="cnext" aria-label="Дальше"><svg><use href="#i-next"/></svg></button>
+        <button id="cfull" aria-label="На весь экран"><svg><use href="#i-full"/></svg></button>
+      </div>
+      <div class="seats" id="seats"></div>
+      <div class="react" id="react" role="group" aria-label="Реакции"></div>
+      <div class="acts"><button class="btn" id="pick">Что смотрим</button><button class="btn ghost" id="invite">Позвать</button><button class="btn ghost" id="leave">Выйти</button></div>
+      <div class="queue" id="queue" hidden></div>
+    </div>
+    <div class="chat">
+      <div class="roomcode"><span>Код комнаты</span><button id="rcode" aria-label="Скопировать код"></button></div>
+      <div id="log" aria-live="polite"></div>
+      <form id="cform"><input id="cmsg" maxlength="200" autocomplete="off" placeholder="Сообщение" aria-label="Сообщение"><button class="round" aria-label="Отправить"><svg><use href="#i-send"/></svg></button></form>
+    </div>
+  </div>
+</section>
+
+<!-- Игры -->
+<section class="view" id="games">
+  <div class="chips" id="gtabs" role="group" aria-label="Игры"><button data-tab="fall">Тостопад</button><button data-tab="toaster">Тостер</button></div>
+  <div class="gwrap">
+    <div class="game" id="g-fall">
+      <header class="top"><h2>Тостопад</h2><p>Лови хлеб, горелый пропускай. Рыбка даёт пять очков. Три промаха, и всё.</p></header>
+      <div class="field" id="field">
+        <canvas id="cv" aria-label="Игра: кот ловит падающий хлеб"></canvas>
+        <div class="hud"><b id="score">0</b><span id="lives"></span></div>
+        <div class="over"><strong id="res">Кот проголодался</strong><span id="best"></span><button id="goplay" class="btn">Играть</button><button id="brag" class="btn ghost" hidden>Похвастаться</button></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="friends" id="friends">
-  <div class="in">
-    <h2>Полка для друзей</h2>
-    <p>Каждому своё место. Садись на свободную подушку и сделай себе кота.</p>
-    <div id="shelf"></div>
-    <p id="say" aria-live="polite">Нажми на кота, он что-нибудь скажет.</p>
-  </div>
-</section>
-
-<section class="toast" id="toast">
-  <div class="in">
-    <div>
-      <h2>Тостер знает всё</h2>
-      <p>Опусти рычаг и подожди секунду. Предсказание выскочит горячим.</p>
-      <button id="pop" class="btn">Поджарить</button>
-      <button id="send" class="btn ghost">Отправить другу</button>
-    </div>
-    <div class="toaster" id="toaster">
-      <div class="bread"><p id="fate" aria-live="polite"></p></div>
-      <div class="body"><svg viewBox="0 0 24 24"><use href="#i-cat"/></svg><b></b></div>
+    <div class="game toastgame" id="g-toaster">
+      <header class="top"><h2>Тостер знает всё</h2><p>Опусти рычаг, предсказание выскочит горячим.</p></header>
+      <div class="toaster" id="toaster"><div class="bread"><p id="fate" aria-live="polite"></p></div><div class="body"><svg viewBox="0 0 24 24"><use href="#i-cat"/></svg><b></b></div></div>
+      <div class="acts"><button id="pop" class="btn">Поджарить</button><button id="sendfate" class="btn ghost">Отправить другу</button></div>
     </div>
   </div>
 </section>
+</main>
 
-<section class="game" id="game">
-  <div class="in">
-    <h2>Тостопад</h2>
-    <p>Лови хлеб, горелый пропускай. Рыбка даёт пять очков. Три промаха, и всё.</p>
-    <div class="field" id="field">
-      <canvas id="cv" aria-label="Игра: кот ловит падающий хлеб"></canvas>
-      <div class="hud"><b id="score">0</b><span id="lives"></span></div>
-      <div class="over" id="over">
-        <strong id="res">Кот проголодался</strong>
-        <span id="best"></span>
-        <button id="go" class="btn">Играть</button>
-        <button id="brag" class="btn ghost" hidden>Похвастаться</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer><div class="in"><a href="https://t.me/yall2101">Вернуться в канал yall.txt</a></div></footer>
-
-<div class="dockwrap">
-  <div id="mini" hidden>
-    <a href="#music"><b id="mt"></b><span id="ma"></span></a>
-    <button id="mplay" aria-label="Пауза"><svg viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
-    <button id="mnext" aria-label="Следующая"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
-  </div>
-  <nav class="dock" id="dock" aria-label="Разделы">
-    <a href="#home"><svg viewBox="0 0 24 24"><use href="#i-cat"/></svg>Кошка</a>
-    <a href="#music"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg>Музыка</a>
-    <a href="#friends"><svg viewBox="0 0 24 24"><use href="#i-paw"/></svg>Друзья</a>
-    <a href="#toast"><svg viewBox="0 0 24 24"><use href="#i-toast"/></svg>Тостер</a>
-    <a href="#game"><svg viewBox="0 0 24 24"><use href="#i-pad"/></svg>Игра</a>
-  </nav>
+<div id="mini" hidden>
+  <button id="mopen" aria-label="Открыть плеер"><img id="mc" alt=""><span><b id="mt"></b><i id="ma"></i></span></button>
+  <button id="mplay" aria-label="Пауза"><svg><use href="#i-pause"/></svg></button>
+  <button id="mnext" aria-label="Следующая"><svg><use href="#i-next"/></svg></button>
 </div>
+<div id="snack" role="status"></div>
 
-<dialog id="maker" aria-labelledby="mk">
-  <form method="dialog" id="mform">
-    <h3 id="mk">Твой кот</h3>
-    <div id="pre"></div>
-    <label for="cname">Имя</label>
-    <input id="cname" maxlength="16" autocomplete="off" placeholder="Как подписать">
-    <label for="csay">Что он говорит</label>
-    <input id="csay" maxlength="60" autocomplete="off" placeholder="Мяу">
-    <fieldset id="furs"><legend>Шёрстка</legend></fieldset>
-    <fieldset id="accs"><legend>На голове</legend></fieldset>
-    <p>Пока кота видишь только ты. Отправь его Yall, и он сядет на общую полку.</p>
-    <button type="button" class="btn" id="ask">Отправить Yall</button>
-    <button type="button" class="btn ghost" id="sit">Просто посадить</button>
-    <button type="button" class="x" id="shut" aria-label="Закрыть"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
-  </form>
+<!-- Редактор кота -->
+<dialog id="maker" aria-labelledby="mkh">
+  <div class="mk">
+    <div class="stand"><h3 id="mkh">Твой кот</h3><div id="pre"></div><button type="button" class="btn dark" id="dice"><svg><use href="#i-dice"/></svg>Случайный</button></div>
+    <div class="opts">
+      <div class="chips" id="otabs" role="group" aria-label="Что меняем"></div>
+      <div id="opts"></div>
+      <label for="cname">Имя кота</label><input id="cname" maxlength="16" autocomplete="off" placeholder="Как подписать">
+      <label for="csay">Что он говорит</label><input id="csay" maxlength="60" autocomplete="off" placeholder="Мяу">
+      <p id="mknote"></p>
+      <button type="button" class="btn" id="sittg" hidden></button>
+      <button type="button" class="btn" id="sit">Посадить кота</button>
+      <button type="button" class="btn ghost" id="gone" hidden>Убрать кота из комнаты</button>
+    </div>
+    <button type="button" class="x" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
+  </div>
+</dialog>
+
+<!-- Карточка кота -->
+<dialog id="card" aria-label="Карточка кота"><div id="cardin"></div><button type="button" class="x" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></dialog>
+
+<!-- Что смотрим -->
+<dialog id="picker" aria-labelledby="pkh">
+  <h3 id="pkh">Что смотрим</h3>
+  <div class="chips" id="ptabs" role="group" aria-label="Источник"><button data-p="film">Фильмы</button><button data-p="song">Музыка</button><button data-p="link">По ссылке</button><button data-p="file">Свой файл</button></div>
+  <div id="pbody"></div>
+  <button type="button" class="x" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
 </dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6c0-1.2 1.300-1.900 2.300-1.300l11 7.400c.9.600.9 2 0 2.600l-11 7.400c-1 .6-2.300-.1-2.300-1.300z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.600c0-1.200 1.300-1.900 2.300-1.300l11 7.400c.9.600.9 2 0 2.600l-11 7.400c-1 .6-2.300-.1-2.300-1.300z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.800"/><rect x="14" y="4" width="5" height="16" rx="1.800"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 5.500c0-1.100 1.200-1.700 2.100-1.100l9.400 6.500c.8.500.8 1.700 0 2.200l-9.400 6.500C5.200 20.200 4 19.600 4 18.500z"/><rect x="17" y="4" width="3.500" height="16" rx="1.500"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 5.500c0-1.100-1.200-1.700-2.100-1.100l-9.400 6.500c-.8.500-.8 1.700 0 2.200l9.400 6.500c.9.600 2.100 0 2.100-1.100z"/><rect x="3.500" y="4" width="3.500" height="16" rx="1.500"/></symbol>
-  <symbol id="i-shuf" viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 5.500 10 11 10H21M3 17h3.500c1.700 0 2.800-1.100 3.700-2.600M13.600 9.500C14.500 8 15.700 7 17.500 7H21M18.500 4 21.500 7l-3 3M18.500 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shuf" viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 5.500 10 11 10H21M3 17h3.500c1.700 0 2.800-1.100 3.700-2.600M13.600 9.500C14.500 8 15.700 7 17.500 7H21M18.500 4l3 3-3 3M18.500 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300 2.500 5.300 4.800 3 7.600 3 9.400 3 11 3.900 12 5.500 13 3.900 14.600 3 16.400 3c2.800 0 5.100 2.300 5.100 5.300 0 3.700-2.500 7.200-9.500 12.200z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.500 11.200 20 3.600c.7-.3 1.400.4 1.100 1.100L14 20.800c-.3.800-1.500.7-1.700-.1l-1.700-6.300-6.900-1.500c-.9-.2-1-1.300-.2-1.700z"/></symbol>
   <symbol id="i-cat" viewBox="0 0 24 24"><path d="M3.500 4c0-1 1-1.400 1.700-.8L9 6.300h6l3.800-3.100c.7-.6 1.700-.2 1.700.8v9.500c0 4-3.800 7.500-8.500 7.500s-8.500-3.500-8.500-7.500z"/></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 5.200 20 3v12.500a3.300 3.300 0 1 1-2.400-3.200V7.600L11.400 9v9a3.300 3.300 0 1 1-2.400-3.200z"/></symbol>
   <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="5" cy="11.500" rx="2.200" ry="2.900"/><ellipse cx="9.500" cy="6.500" rx="2.300" ry="3.100"/><ellipse cx="14.500" cy="6.500" rx="2.300" ry="3.100"/><ellipse cx="19" cy="11.500" rx="2.200" ry="2.900"/><path d="M12 11.500c3.500 0 6 3.200 6 5.800 0 2.200-1.800 3-3.200 2.800-1-.2-1.900-.6-2.800-.6s-1.800.4-2.800.6C7.800 20.300 6 19.500 6 17.300c0-2.600 2.500-5.800 6-5.800z"/></symbol>
-  <symbol id="i-toast" viewBox="0 0 24 24"><path d="M7 3h10c3 0 5 1.900 5 4.200 0 1.600-1 2.900-2.500 3.500V19a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-8.300C3 10.100 2 8.800 2 7.200 2 4.900 4 3 7 3z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4h14a2.500 2.500 0 0 1 2.500 2.500v11A2.500 2.500 0 0 1 19 20H5a2.500 2.500 0 0 1-2.500-2.500v-11A2.500 2.500 0 0 1 5 4zm5 4.500v7l6-3.500z"/></symbol>
   <symbol id="i-pad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 6h10c3 0 5 3 5 7.500 0 3-1.200 4.500-2.900 4.500-2 0-2.600-3-4.600-3h-5c-2 0-2.600 3-4.600 3C3.200 18 2 16.500 2 13.500 2 9 4 6 7 6zm.2 2.500v1.700H5.500v1.600h1.700v1.700h1.600v-1.700h1.700v-1.600H8.800V8.500zM16 9.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.500 3h11A3.500 3.500 0 0 1 21 6.500v11a3.500 3.500 0 0 1-3.500 3.500h-11A3.500 3.500 0 0 1 3 17.500v-11A3.500 3.500 0 0 1 6.500 3zM8 6.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm8 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm-4 4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm-4 4a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm8 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z"/></symbol>
 </defs></svg>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=3"></script>
+<script src="core.js?v=3"></script>
+<script src="net.js?v=3"></script>
+<script src="music.js?v=3"></script>
+<script src="cats.js?v=3"></script>
+<script src="cinema.js?v=3"></script>
+<script src="games.js?v=3"></script>
+<script src="start.js?v=3"></script>
 </body>
 </html>
