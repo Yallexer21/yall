@@ -1,75 +1,147 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>yall.txt</title>
-<meta name="claude:search" content="Личная страничка канала yall.txt: короткое вступление о себе, аниме-девочка с чёрными кошачьими ушками и подборки любимых песен. Нажатие на песню открывает её поиск в YouTube Music. Розовая, милая, похожа на визитку или link in bio.">
+<meta name="description" content="Приложение канала yall.txt: музыка, полка для друзей, тостер с предсказаниями и мини-игра.">
+<meta name="theme-color" content="#ffffff">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@500;700&display=swap">
-<style>
-:root{--pink:#ffb3cf;--ink:#4a1030;--milk:#fff4f8;--butter:#ffe27a;--hot:#d81b68}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--pink);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Comfortaa,Nunito,sans-serif;line-height:1.1;margin:0}
-a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.in{max-width:920px;margin:auto;padding:28px 20px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:36px 44px}
-.cat{display:block;width:100%;height:auto;max-width:420px;margin:auto;border-radius:36px;border:8px solid var(--milk)}
-h1{font-size:clamp(32px,6vw,44px)}
-header p{margin:14px 0 0}
-#hi{margin:0 0 12px;display:inline-block;padding:6px 16px;border-radius:18px;background:var(--butter);font-weight:700;overflow-wrap:anywhere}#hi[hidden]{display:none}
-html{scroll-behavior:smooth}
-.go{display:flex;align-items:center;justify-content:center;min-height:88px;margin-top:24px;padding:0 24px;border-radius:44px;background:var(--hot);color:#fff;font:700 32px Comfortaa,Nunito,sans-serif;text-decoration:none;box-shadow:0 8px 0 #8c1747}
-.go:active{transform:translateY(6px);box-shadow:0 2px 0 #8c1747}
-@media(max-width:560px){header .in{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:20px 32px}.cat{max-width:330px}}
-</style>
-<header><div class="in">
-<img class="cat" src="cat.jpg" width="900" height="900" alt="Аниме-девочка с чёрными кошачьими ушками подмигивает, её лицо между двумя кусочками хлеба">
-<div><p id="hi" hidden></p>
-<h1>Привет, я Даурен</h1>
-<p>Учусь на программиста, но сердце у меня в играх: придумываю свои и делаю с друзьями визуальную новеллу.</p>
-<p>Почти всегда с музыкой. Прям фанат nyan.mp3.</p>
-<p>Канал yall.txt для своих и для тех, кто попал сюда случайно. Располагайся.</p>
-<a class="go" href="#music">Открыть</a></div>
-</div></header>
-<style>
-main{background:var(--milk)}
-h2{font-size:28px;margin-bottom:4px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-nav button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffd6e5;color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer}
-nav button[aria-pressed=true]{background:var(--butter)}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px}
-li a{display:block;padding:11px 0;border-bottom:1px solid #f6c3d6;color:inherit;text-decoration:none}
-li a:hover b{color:var(--hot)}
-li b,li span{display:block;overflow-wrap:anywhere}li span{font-size:14px;color:#80405f}
-footer{background:var(--ink);color:#ffe3ee}footer a{color:var(--butter);display:inline-block;padding:10px 0}
-</style>
-<main id="music"><div class="in">
-<h2>Моя музыка</h2><div>Нажми на песню, и она найдётся в YouTube Music.</div>
-<nav id="tabs" aria-label="Подборки"></nav><ul id="list"></ul>
-</div></main>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Shantell+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero" id="home">
+  <button class="pat" id="pat" aria-label="Погладить кошку">
+    <img src="cat.jpg" width="1200" height="1200" alt="Аниме-девочка с чёрными кошачьими ушками подмигивает, её лицо между двумя кусочками хлеба">
+  </button>
+  <div class="intro">
+    <p id="hi" hidden></p>
+    <h1>yall.txt</h1>
+    <p>Я Yall. Придумываю игры, делаю с друзьями визуальную новеллу и почти всегда с музыкой. Располагайся.</p>
+    <p class="pats" aria-live="polite"><svg viewBox="0 0 24 24"><use href="#i-paw"/></svg><span id="pats">Погладь кошку, она не кусается</span></p>
+  </div>
+</section>
+
+<section class="music" id="music">
+  <div class="in">
+    <h2>Что у меня играет</h2>
+    <div class="deck">
+      <div class="slice">
+        <div class="screen"><div id="yt"></div><button id="cover" aria-label="Включить музыку"><img id="art" alt=""><span><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span></button></div>
+        <div class="now"><b id="nt"></b><span id="na"></span></div>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
+        <div class="keys">
+          <button id="shuf" aria-pressed="false" aria-label="Вперемешку"><svg viewBox="0 0 24 24"><use href="#i-shuf"/></svg></button>
+          <button id="prev" aria-label="Предыдущая"><svg viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
+          <button id="play" class="big" aria-label="Играть"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+          <button id="next" aria-label="Следующая"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+          <a id="ytm" target="_blank" rel="noopener" aria-label="Открыть в YouTube Music"><svg viewBox="0 0 24 24"><use href="#i-out"/></svg></a>
+        </div>
+        <p id="note" aria-live="polite"></p>
+      </div>
+      <div class="queue">
+        <nav id="tabs" aria-label="Подборки"></nav>
+        <ol id="list"></ol>
+        <button id="more"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="friends" id="friends">
+  <div class="in">
+    <h2>Полка для друзей</h2>
+    <p>Каждому своё место. Садись на свободную подушку и сделай себе кота.</p>
+    <div id="shelf"></div>
+    <p id="say" aria-live="polite">Нажми на кота, он что-нибудь скажет.</p>
+  </div>
+</section>
+
+<section class="toast" id="toast">
+  <div class="in">
+    <div>
+      <h2>Тостер знает всё</h2>
+      <p>Опусти рычаг и подожди секунду. Предсказание выскочит горячим.</p>
+      <button id="pop" class="btn">Поджарить</button>
+      <button id="send" class="btn ghost">Отправить другу</button>
+    </div>
+    <div class="toaster" id="toaster">
+      <div class="bread"><p id="fate" aria-live="polite"></p></div>
+      <div class="body"><svg viewBox="0 0 24 24"><use href="#i-cat"/></svg><b></b></div>
+    </div>
+  </div>
+</section>
+
+<section class="game" id="game">
+  <div class="in">
+    <h2>Тостопад</h2>
+    <p>Лови хлеб, горелый пропускай. Рыбка даёт пять очков. Три промаха, и всё.</p>
+    <div class="field" id="field">
+      <canvas id="cv" aria-label="Игра: кот ловит падающий хлеб"></canvas>
+      <div class="hud"><b id="score">0</b><span id="lives"></span></div>
+      <div class="over" id="over">
+        <strong id="res">Кот проголодался</strong>
+        <span id="best"></span>
+        <button id="go" class="btn">Играть</button>
+        <button id="brag" class="btn ghost" hidden>Похвастаться</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer><div class="in"><a href="https://t.me/yall2101">Вернуться в канал yall.txt</a></div></footer>
-<script>{
-const S={
-'nyan.mp3':['письмо','дом','друзья и подруги','одинокие слуги','проклятый кузнец','бездомный король','Ты подожди','снова страшно быть одному','рисунки','Этою весной','Dodge Back','Замок','Дави на газ','Double Door','Я не интроверт','Takoyaki','У батарей','Кот без хвоста','Мёрзнут коты','Ты такой котёнок','Хватит мне звонить'].map(t=>[t,'nyan.mp3']),
-'Из игр':[['Fading Memories','HOYO-MiX'],['Unfinished Frescoes','HOYO-MiX'],['Creator','Lena Raine'],['Mobius','Alexey Omelchuk'],['Glorious Morning','Waterflame'],['Field of Memories','Waterflame'],['Arlekino (Geoffrey Day Remix)','Atomic Heart'],['Trava u Doma (Geoffrey Day Remix)','Atomic Heart']],
-'Электроника':[['Veridis Quo','Daft Punk'],['summon','ptasinski, RJ Pasin'],['Flizzy','RJ Pasin'],['Beat Keep Rockin\'','Starjunk 95'],['Triple Rush','K-391'],['Antipixel','Panda Eyes'],['Gossip','Juelz'],['Rampant','Veilr'],['Shelter','NoAki']],
-'Со словами':[['Спортивные очки','Буерак'],['До скорой встречи!','Звери'],['Девочка с каре','МУККА'],['Плачу на техно','CREAM SODA, ХЛЕБ'],['Трудный возраст','Дора, ТРАВМА'],['Снегири','Иванушки International'],['Тихий огонек','Високосный Год'],['Тёмная ночь','Марк Бернес'],['Homage','Mild High Club']]};
-const tabs=document.getElementById('tabs'),list=document.getElementById('list');
-const show=k=>{
- for(const b of tabs.children)b.setAttribute('aria-pressed',b.textContent===k);
- list.innerHTML=S[k].map(([t,a])=>`<li><a target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${encodeURIComponent(a+' '+t)}"><b>${t}</b><span>${a}</span></a></li>`).join('')};
-tabs.innerHTML=Object.keys(S).map(k=>`<button type="button">${k}</button>`).join('');
-tabs.onclick=e=>{if(e.target.tagName==='BUTTON')show(e.target.textContent)};
-show('nyan.mp3');
-const tg=window.Telegram?.WebApp;
-if(tg?.initData){
- tg.ready();tg.expand();
- try{tg.setHeaderColor('#ffb3cf');tg.setBackgroundColor('#ffb3cf')}catch{}
- const n=tg.initDataUnsafe?.user?.first_name,h=document.getElementById('hi');
- if(n){h.textContent=n+', рад видеть!';h.hidden=false}
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^=http]');if(!a)return;e.preventDefault();a.href.startsWith('https://t.me/')?tg.openTelegramLink(a.href):tg.openLink(a.href)});
-}
-}</script></body></html>
+
+<div class="dockwrap">
+  <div id="mini" hidden>
+    <a href="#music"><b id="mt"></b><span id="ma"></span></a>
+    <button id="mplay" aria-label="Пауза"><svg viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+    <button id="mnext" aria-label="Следующая"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+  </div>
+  <nav class="dock" id="dock" aria-label="Разделы">
+    <a href="#home"><svg viewBox="0 0 24 24"><use href="#i-cat"/></svg>Кошка</a>
+    <a href="#music"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg>Музыка</a>
+    <a href="#friends"><svg viewBox="0 0 24 24"><use href="#i-paw"/></svg>Друзья</a>
+    <a href="#toast"><svg viewBox="0 0 24 24"><use href="#i-toast"/></svg>Тостер</a>
+    <a href="#game"><svg viewBox="0 0 24 24"><use href="#i-pad"/></svg>Игра</a>
+  </nav>
+</div>
+
+<dialog id="maker" aria-labelledby="mk">
+  <form method="dialog" id="mform">
+    <h3 id="mk">Твой кот</h3>
+    <div id="pre"></div>
+    <label for="cname">Имя</label>
+    <input id="cname" maxlength="16" autocomplete="off" placeholder="Как подписать">
+    <label for="csay">Что он говорит</label>
+    <input id="csay" maxlength="60" autocomplete="off" placeholder="Мяу">
+    <fieldset id="furs"><legend>Шёрстка</legend></fieldset>
+    <fieldset id="accs"><legend>На голове</legend></fieldset>
+    <p>Пока кота видишь только ты. Отправь его Yall, и он сядет на общую полку.</p>
+    <button type="button" class="btn" id="ask">Отправить Yall</button>
+    <button type="button" class="btn ghost" id="sit">Просто посадить</button>
+    <button type="button" class="x" id="shut" aria-label="Закрыть"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+  </form>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6c0-1.2 1.300-1.900 2.300-1.300l11 7.400c.9.600.9 2 0 2.600l-11 7.400c-1 .6-2.300-.1-2.300-1.300z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.800"/><rect x="14" y="4" width="5" height="16" rx="1.800"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 5.500c0-1.100 1.200-1.700 2.100-1.100l9.400 6.500c.8.500.8 1.700 0 2.200l-9.400 6.500C5.200 20.200 4 19.600 4 18.500z"/><rect x="17" y="4" width="3.500" height="16" rx="1.500"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 5.500c0-1.100-1.200-1.700-2.100-1.100l-9.400 6.500c-.8.500-.8 1.700 0 2.200l9.400 6.500c.9.600 2.100 0 2.100-1.100z"/><rect x="3.500" y="4" width="3.500" height="16" rx="1.500"/></symbol>
+  <symbol id="i-shuf" viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 5.500 10 11 10H21M3 17h3.500c1.700 0 2.800-1.100 3.700-2.600M13.600 9.500C14.500 8 15.700 7 17.500 7H21M18.500 4 21.500 7l-3 3M18.500 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4l-9 9M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M3.500 4c0-1 1-1.400 1.700-.8L9 6.300h6l3.800-3.100c.7-.6 1.700-.2 1.700.8v9.500c0 4-3.800 7.500-8.500 7.500s-8.500-3.500-8.500-7.500z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 5.200 20 3v12.500a3.300 3.300 0 1 1-2.400-3.200V7.600L11.400 9v9a3.300 3.300 0 1 1-2.400-3.200z"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="5" cy="11.500" rx="2.200" ry="2.900"/><ellipse cx="9.500" cy="6.500" rx="2.300" ry="3.100"/><ellipse cx="14.500" cy="6.500" rx="2.300" ry="3.100"/><ellipse cx="19" cy="11.500" rx="2.200" ry="2.900"/><path d="M12 11.500c3.500 0 6 3.200 6 5.800 0 2.200-1.800 3-3.200 2.800-1-.2-1.900-.6-2.800-.6s-1.800.4-2.800.6C7.800 20.300 6 19.500 6 17.300c0-2.600 2.500-5.800 6-5.800z"/></symbol>
+  <symbol id="i-toast" viewBox="0 0 24 24"><path d="M7 3h10c3 0 5 1.900 5 4.200 0 1.600-1 2.900-2.500 3.500V19a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-8.300C3 10.100 2 8.800 2 7.200 2 4.900 4 3 7 3z"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 6h10c3 0 5 3 5 7.500 0 3-1.200 4.500-2.900 4.500-2 0-2.600-3-4.600-3h-5c-2 0-2.600 3-4.600 3C3.200 18 2 16.500 2 13.500 2 9 4 6 7 6zm.2 2.500v1.700H5.500v1.600h1.700v1.700h1.600v-1.700h1.700v-1.600H8.800V8.500zM16 9.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/></symbol>
+</defs></svg>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
