@@ -76,9 +76,10 @@ h1{font-size:clamp(50px,15vw,76px);color:var(--ruby)}
 #hpeek{position:absolute;left:0;right:0;bottom:-26px;display:flex;justify-content:center}
 #hpeek svg{width:92px;height:auto;margin:0 -12px;flex:none}
 .t-film{grid-area:film;background:#4b3470;min-height:196px}
-.reel{position:absolute;inset:auto -30px -14px;height:104px}
-.reel img{position:absolute;width:132px;height:80px;object-fit:cover;border-radius:12px;bottom:14px;box-shadow:0 4px 14px #0007}
-.reel img:nth-child(1){left:26px;transform:rotate(-9deg)}.reel img:nth-child(2){right:24px;transform:rotate(8deg)}.reel img:nth-child(3){left:calc(50% - 66px);bottom:30px;transform:rotate(-1deg)}
+.reel{position:absolute;left:0;right:0;bottom:-34px;display:flex;justify-content:center}
+.reel svg{width:74px;height:auto;margin:0 -7px;flex:none}
+.reel::before{content:"";position:absolute;bottom:74px;width:min(78%,190px);height:58px;border-radius:12px;background:var(--milk)}
+.reel svg{position:relative}
 .t-toast{grid-area:toast;background:var(--toast);color:#2f1607;padding:20px}
 .t-toast>span{margin:0 0 6px;font:700 21px/1.25 var(--fun)}
 .t-toast b{font-size:15px;font-weight:500}
@@ -170,7 +171,10 @@ input::placeholder{color:#b7a2b0;opacity:1}
 .film b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;line-height:1.25;overflow-wrap:anywhere}
 .film span{font-size:14px;color:var(--soft)}
 .film .add{position:absolute;right:7px;top:7px;width:44px;height:44px;border-radius:50%;background:#17111ae0;color:#fff;display:grid;place-items:center;font-size:24px;line-height:1}
-#other{margin:4px 0 14px}
+.hall{position:relative;height:270px;margin:4px 0 16px;border-radius:var(--r);background:#4b3470;overflow:hidden}
+.hall i{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:min(78%,300px);height:150px;border-radius:18px;background:var(--milk);color:var(--ruby);display:grid;place-items:center}
+.hall i svg{width:44px;height:44px;margin-top:-26px}
+.hall div{position:absolute;left:0;right:0;bottom:-26px;display:flex;justify-content:center}.hall div svg{width:104px;height:auto;margin:0 -6px;flex:none}
 #lobby{padding-bottom:12px}
 #room{display:grid;gap:16px}
 .stage{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
@@ -295,7 +299,7 @@ dialog .chips{margin:14px -18px 12px;padding:3px 18px}
   .hero{display:flex;flex-direction:column}.pat{flex:1}.pat img{height:100%;aspect-ratio:auto;position:absolute;inset:0;object-position:50% 12%}
   .intro{padding:0 28px 26px;margin-top:-34px}h1{font-size:76px}
   .t-music{grid-template-columns:122px minmax(0,1fr) auto;padding:14px 24px 14px 14px;gap:20px}.t-music img{width:122px;height:122px}.t-music b{font-size:27px}.t-music .round{width:64px;height:64px}
-  #hpeek svg{width:118px}.t-chan{flex-direction:row;align-items:center}
+  #hpeek svg{width:118px}.reel svg{width:94px}.reel::before{bottom:96px;height:62px;width:min(74%,210px)}.hall{height:340px;max-width:680px}.hall i{height:200px;width:400px}.hall div svg{width:130px}.t-chan{flex-direction:row;align-items:center}
   .tile:hover:not(.hero),.film:hover img,.grid button:hover .pic img{filter:brightness(1.07)}
   .mus{grid-template-columns:340px minmax(0,1fr);gap:36px;align-items:start}
   .now{position:sticky;top:24px;grid-template-columns:1fr;padding:18px}.now>#cover,.now>.meta{grid-column:1}.now>#cover{width:100%;height:auto;aspect-ratio:1}.now>.meta{margin:10px 0 2px}

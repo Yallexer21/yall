@@ -65,20 +65,6 @@ const SONGS = {
   ],
 };
 
-// ФИЛЬМЫ, которые можно смотреть бесплатно, законно и без рекламы: студия Blender, лицензия Creative Commons
-// [название, файл на Викискладе, секунды, лицензия]
-const FILMS = [
-  ['Лесной ужас', '7/76/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm', 630, 'CC BY 4.0'],
-  ['Весна', 'a/a5/Spring_-_Blender_Open_Movie.webm', 464, 'CC BY 4.0'],
-  ['Заряд', '7/7a/Charge_-_Blender_Open_Movie-full_movie.webm', 263, 'CC BY 4.0'],
-  ['Синтел', 'f/f1/Sintel_movie_4K.webm', 888, 'CC BY 3.0'],
-  ['Большой Бак Банни', 'c/c0/Big_Buck_Bunny_4K.webm', 635, 'CC BY 3.0'],
-  ['За кофе', '3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm', 185, 'CC BY 4.0'],
-  ['Космическая прачечная', '3/36/Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm', 731, 'CC BY-SA 3.0'],
-  ['Слёзы стали', '1/10/Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm', 734, 'CC BY 3.0'],
-  ['Каминандес: ламы', 'a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm', 150, 'CC BY 3.0'],
-];
-
 // ПРЕДСКАЗАНИЯ ТОСТЕРА
 const TOASTS = [
   "Сегодня тебе напишет тот, кому ты забыл ответить.",

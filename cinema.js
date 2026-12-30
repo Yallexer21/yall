@@ -51,7 +51,8 @@ const Cinema = window.Cinema = (() => {
     if (kind === 'play' && !S.p) cmd({ p: true, t: A.pos() }, 'поехали');
   };
   const video = (box, urls, vol) => {
-    const v = document.createElement('video'); let i = 0, hls = null;
+    const v = document.createElement('video'); let i = 0, hls = null, heard = now();
+    for (const e of ['progress', 'timeupdate', 'loadedmetadata', 'canplay', 'seeked']) v.addEventListener(e, () => { heard = now(); });
     v.playsInline = true; v.preload = 'auto'; v.volume = vol; box.append(v);
     const put = () => {
       const u = urls[i];
@@ -67,6 +68,9 @@ const Cinema = window.Cinema = (() => {
       play: () => v.play().then(() => { blocked = false; }, e => { if (e.name === 'NotAllowedError') { blocked = true; drawWait(); } }),
       pause: () => v.pause(), seek: t => { try { v.currentTime = t; } catch {} }, pos: () => v.currentTime, dur: () => isFinite(v.duration) ? v.duration : 0,
       on: () => !v.paused && !v.ended, kill: () => { hls?.destroy(); v.removeAttribute('src'); v.load(); v.remove(); }, vol: x => { v.volume = x; }, el: v,
+      // загрузка замерла и сама не оживает: открываем то же видео заново с нужной секунды
+      stuck: () => v.readyState < 3 && now() - heard > 9000,
+      kick: t => { heard = now(); if (hls) return hls.startLoad(t); v.src = urls[i]; v.currentTime = t; api.play(); },
     };
     return api;
   };
@@ -186,15 +190,16 @@ const Cinema = window.Cinema = (() => {
     const pos = A.pos(), step = pos - prevPos; prevPos = pos;
     const run = A.on() && step > .05 && step < 2.5; moved = run ? moved + 1 : 0;
     if (held) return;
+    if (S.p && !blocked && !(S.w && ready) && A.stuck?.()) { const t = S.w ? 0 : target() + 2, d = dur(); lastSeek = lastPlay = now(); moved = 0; quiet = now() + 2500; return A.kick(d ? Math.min(t, d - .5) : t); }
     if (S.w) {
       if (!ready) {
         if (base === null && A.on()) base = pos;
         if (base !== null && pos < base) base = pos;
-        if (run && pos - base > .2) { ready = true; const alone = !live().length; if (alone) return cmd({ w: 0, p: true, t: pos }); quiet = now() + 2500; A.pause(); A.seek(0); beat(); drawWait(); }
+        if (run && pos - base > .2) { ready = true; const alone = !live().length; if (alone) return cmd({ w: 0, p: true, t: pos }); quiet = now() + 2500; A.pause(); if (!A.el || pos > 1) A.seek(0); beat(); drawWait(); }
         else if (!A.on() && now() - lastPlay > 2000) { lastPlay = now(); quiet = now() + 1500; A.play(); }
       } else if (A.on()) A.pause();
       const L = live(), ok = L.filter(([, m]) => m.r && m.q === S.q);
-      if (ready && (ok.length === L.length || now() - waitFrom > 75000) && first(ok.map(x => x[0]))) cmd({ w: 0, p: true, t: 0 }, L.length ? 'все готовы, поехали' : '');
+      if (ready && (ok.length === L.length || now() - waitFrom > 75000) && first(ok.map(x => x[0]))) cmd({ w: 0, p: true, t: A.el && pos < 1 ? pos : 0 }, L.length ? 'все готовы, поехали' : '');
       return;
     }
     const want = target(), d = dur();
@@ -324,11 +329,9 @@ const Cinema = window.Cinema = (() => {
   $('joinf').onsubmit = e => { e.preventDefault(); join($('code').value); };
 
   /* Что смотрим */
-  const thumb = v => `${WIKI}thumb/${v}/500px-${v.split('/').pop()}.jpg`, FSRC = f => ({ k: 'film', v: f[1], n: f[0], d: f[2], r: '480p.vp9.webm' });
-  const tile = (s, img, sub, i) => `<div class="film"><button data-n="${i}"><img src="${esc(img)}" alt="" loading="lazy"><b>${esc(nameOf(s))}</b><span>${esc(sub)}</span></button>${S ? `<button class="add" data-q="${i}" aria-label="В очередь">+</button>` : ''}</div>`;
-  let ptab = 'film', shown = [], found = null, busy = false;
+    const tile = (s, img, sub, i) => `<div class="film"><button data-n="${i}"><img src="${esc(img)}" alt="" loading="lazy"><b>${esc(nameOf(s))}</b><span>${esc(sub)}</span></button>${S ? `<button class="add" data-q="${i}" aria-label="В очередь">+</button>` : ''}</div>`;
+  let ptab = 'link', shown = [], found = null, busy = false;
   const act = e => { const n = e.target.closest('[data-n]'), q = e.target.closest('[data-q]'); if (!n && !q) return; const s = shown[(n || q).dataset[n ? 'n' : 'q']]; if (q) { queue(s); return snack('В очереди: ' + nameOf(s)); } $('picker').close(); host(s); };
-  const FL = FILMS.map(f => [FSRC(f), thumb(f[1]), `${clock(f[2])}, ${f[3]}`]);
   const search = async q => {
     busy = true; body();
     try {
@@ -347,7 +350,7 @@ const Cinema = window.Cinema = (() => {
     const grid = L => { shown = L.map(x => x[0]); return `<div class="films">${L.map((x, i) => tile(...x, i)).join('')}</div>`; };
     if (ptab === 'film') {
       const q = P.querySelector('#fq')?.value || '';
-      P.innerHTML = `<form id="ff" class="row"><input id="fq" type="search" autocomplete="off" placeholder="Поиск по открытому архиву" aria-label="Поиск по открытому архиву" value="${esc(q)}"><button class="btn">Найти</button></form><div class="chips quick">${[['Чаплин', 'Chaplin film'], ['Мультики', 'animated short film'], ['Ужасы', 'horror film 1920s'], ['Космос', 'NASA space'], ['Котики', 'cat kitten']].map(x => `<button type="button" data-f="${x[1]}">${x[0]}</button>`).join('')}</div>${busy ? '<p class="hint">Ищу…</p>' : found ? found.length ? grid(found) : '<p class="hint">Ничего не нашлось. Архив лучше понимает английские слова.</p>' : grid(FL)}<p class="hint">Викисклад: старое кино, мультики и записи со свободной лицензией. Без рекламы.</p>`;
+      P.innerHTML = `<form id="ff" class="row"><input id="fq" type="search" autocomplete="off" placeholder="Поиск по открытому архиву" aria-label="Поиск по открытому архиву" value="${esc(q)}"><button class="btn">Найти</button></form><div class="chips quick">${[['Чаплин', 'Chaplin film'], ['Мультики', 'animated short film'], ['Ужасы', 'horror film 1920s'], ['Космос', 'NASA space'], ['Котики', 'cat kitten']].map(x => `<button type="button" data-f="${x[1]}">${x[0]}</button>`).join('')}</div>${busy ? '<p class="hint">Ищу…</p>' : found ? found.length ? grid(found) : '<p class="hint">Ничего не нашлось. Архив лучше понимает английские слова.</p>' : ''}<p class="hint">Викисклад: старое кино, мультики и записи со свободной лицензией. Без рекламы.</p>`;
       $('ff').onsubmit = e => { e.preventDefault(); const v = $('fq').value.trim(); if (v) search(v); else { found = null; body(); } };
       P.querySelector('.quick').onclick = e => { const b = e.target.closest('button'); if (b) { $('fq').value = b.textContent; search(b.dataset.f); } };
     }
@@ -366,10 +369,9 @@ const Cinema = window.Cinema = (() => {
   $('pbody').onclick = act;
   const pick = () => { body(); $('picker').showModal(); };
   $('pick').onclick = $('idle').onclick = pick;
-  $('films').innerHTML = FL.map((x, i) => tile(...x, i)).join('');
-  $('films').onclick = e => { const n = e.target.closest('[data-n]'); if (n) host(FL[n.dataset.n][0]); };
-  $('hfilm').innerHTML = FL.slice(0, 3).map(x => `<img src="${esc(x[1])}" alt="" loading="lazy">`).join('');
-  $('other').onclick = pick;
+  const row = L => L.map(c => catSvg({ ...Cats.DEF, ...c, pose: 'back' })).join('');
+  $('hfilm').innerHTML = row([{ fur: 'ginger' }, { fur: 'black', pat: 'none', head: 'bread' }, { fur: 'blue', pat: 'none', head: 'bow' }]);
+  $('hall').innerHTML = `<i>${icon('play')}</i><div>${row([{ fur: 'cream' }, { fur: 'black', pat: 'none', head: 'bread' }, { fur: 'rose', pat: 'none', head: 'phones' }, { fur: 'grey', head: 'santa' }])}</div>`;
   when('cinema', () => { if (S) drawSeats(); });
   Net.watch(n => { if (S && key && n) beat(); });
   return { host, join, hold: () => { if (S?.src && S.p && A && !held) { held = true; quiet = now() + 1500; A.pause(); drawWait(); } }, parse, okSrc, get state() { return S && { ...S, target: target(), pos: A?.pos(), on: A?.on(), ready, dur: dur(), mates: mates.size, code, broken, held, blocked }; } };
